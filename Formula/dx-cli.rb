@@ -3,8 +3,8 @@ require "language/node"
 class DxCli < Formula
   desc "AI-native command-line tool for interacting with DX"
   homepage "https://docs.getdx.com/cli/"
-  url "https://registry.npmjs.org/@get-dx/cli/-/cli-0.11.0.tgz"
-  sha256 "45af782fb8bb89bf979fb8754d1a67b8c5f8a8cf5c9d6b31f4837138370261d1"
+  url "https://registry.npmjs.org/@get-dx/cli/-/cli-0.14.0.tgz"
+  sha256 "ad55239315b68a000d6e6bcceb5f6eb1a3b8d97c9b2b9c67fca2b3ec617989d5"
   license "Apache-2.0"
 
   livecheck do
