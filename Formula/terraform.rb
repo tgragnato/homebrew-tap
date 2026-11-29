@@ -2,8 +2,8 @@ class Terraform < Formula
   desc "Automate infrastructure on any cloud with Terraform"
   homepage "https://github.com/hashicorp/terraform"
   url "https://github.com/hashicorp/terraform.git",
-    tag:      "v1.17.1",
-    revision: "ff6329e4c2a159b46ec2b73d36bfa3d0ef6560c9"
+    tag:      "v1.17.2",
+    revision: "ae094fc0ee6d4f3d2a990b40ac48a6d2dbaeb53e"
   license "BUSL-1.1"
 
   depends_on "go" => :build
