@@ -3,8 +3,8 @@ class Derp418 < Formula
   homepage "https://github.com/tgragnato/Derp418/"
   url "https://github.com/tgragnato/Derp418.git",
     branch:   "main",
-    revision: "47828592d2cd2b05c3d55cda1265f269139f28c6"
-  version "20261127"
+    revision: "050ea604fbfcea736dfb01106e368fbc6af9d56d"
+  version "20261205"
   license "AGPL-3.0-only"
 
   livecheck do
