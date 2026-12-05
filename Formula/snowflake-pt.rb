@@ -3,8 +3,8 @@ class SnowflakePt < Formula
   homepage "https://github.com/tgragnato/snowflake/"
   url "https://github.com/tgragnato/snowflake.git",
     branch:   "main",
-    revision: "33d4d56b032782ebb46099bd960d92be85ef0ee5"
-  version "20261127"
+    revision: "0cd08f65b74a9c16fbd802f01948738817b1d3bc"
+  version "20261204"
   license "BSD-3-Clause"
 
   livecheck do
