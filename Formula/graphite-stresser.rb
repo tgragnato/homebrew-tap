@@ -3,8 +3,8 @@ class GraphiteStresser < Formula
   homepage "https://github.com/tgragnato/graphite-stresser"
   url "https://github.com/tgragnato/graphite-stresser.git",
     branch:   "main",
-    revision: "ad4b49683a2ddacbd2750c8d7440c22aba281a24"
-  version "20261214"
+    revision: "761b2cf87a30377c6d527acef675c9b484dfcaa5"
+  version "20261221"
   license :cannot_represent
 
   livecheck do
