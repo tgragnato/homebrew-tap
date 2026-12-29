@@ -3,8 +3,8 @@ class Orbiter < Formula
   homepage "https://github.com/tgragnato/orbiter/"
   url "https://github.com/tgragnato/orbiter.git",
     branch:   "main",
-    revision: "348c8219bbd3deb8beb5d5cfa3acad2339e48a33"
-  version "20261225"
+    revision: "a67771f33c603fd0988ed5d11c2fd20a599a992b"
+  version "20261228"
   license "AGPL-3.0-only"
 
   livecheck do
