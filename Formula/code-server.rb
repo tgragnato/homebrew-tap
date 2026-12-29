@@ -1,8 +1,8 @@
 class CodeServer < Formula
   desc "Access VS Code through the browser"
   homepage "https://coder.com"
-  url "https://registry.npmjs.org/code-server/-/code-server-4.146.0.tgz"
-  sha256 "49d86d7ccc4e557081540616ef3615aeab75e9e7bb7a8a226f1209476727b6e6"
+  url "https://registry.npmjs.org/code-server/-/code-server-4.151.0.tgz"
+  sha256 "d97fabeb957e93707f6cf5d15f2f4aeeb9ea3cd1500dfeb8a790ac6035e2d9ac"
   license "MIT"
 
   livecheck do
