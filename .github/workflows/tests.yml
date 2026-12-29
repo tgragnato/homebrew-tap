@@ -46,6 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pull-requests: read
     outputs:
       formulae: ${{ steps.get-formulae.outputs.formulae }}
 
@@ -53,16 +54,46 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
 
-      - name: Get list of all formulae
+      - name: Get list of changed formulae
         id: get-formulae
         uses: actions/github-script@v9
         with:
           script: |
             const { execSync } = require('child_process');
-            const formulae = execSync('find Formula -name "*.rb" ! -name "*@*.rb" -exec basename {} .rb \\;')
+            const allFormulae = execSync('find Formula -name "*.rb" ! -name "*@*.rb" -exec basename {} .rb \\;')
               .toString()
               .trim()
               .split('\n');
+
+            let changedFiles;
+            if (context.eventName === 'pull_request') {
+              const files = await github.paginate(github.rest.pulls.listFiles, {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: context.issue.number,
+              });
+              changedFiles = files.map(({ filename }) => filename);
+            } else if (/^0+$/.test(context.payload.before)) {
+              changedFiles = null;
+            } else {
+              const { data } = await github.rest.repos.compareCommits({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                base: context.payload.before,
+                head: context.sha,
+              });
+              if (!data.files) {
+                throw new Error('GitHub did not return changed files for the push comparison.');
+              }
+              changedFiles = data.files.map(({ filename }) => filename);
+            }
+
+            const changedFormulae = changedFiles === null
+              ? allFormulae
+              : changedFiles
+                .map((file) => file.match(/^Formula\/(?:.*\/)?([^/]+)\.rb$/)?.[1])
+                .filter((name) => name && !name.includes('@'));
+            const formulae = allFormulae.filter((formula) => changedFormulae.includes(formula));
             const formulaeJson = JSON.stringify(formulae);
             core.setOutput('formulae', formulaeJson);
 
@@ -72,7 +103,7 @@ jobs:
     permissions:
       contents: read
     needs: [test-bot, get-formulae]
-    if: success()
+    if: success() && needs.get-formulae.outputs.formulae != '[]'
     strategy:
       matrix:
         os: [ macos-latest, ubuntu-latest ]
