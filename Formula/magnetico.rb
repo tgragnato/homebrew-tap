@@ -2,8 +2,8 @@ class Magnetico < Formula
   desc "Autonomous (self-hosted) BitTorrent DHT search engine suite"
   homepage "https://github.com/tgragnato/magnetico/"
   url "https://github.com/tgragnato/magnetico.git",
-    tag:      "v2.4.0",
-    revision: "a763a2ec7a24fbe1a11711cda9a5be22aa2b23da"
+    tag:      "v2.4.1",
+    revision: "07bd2c5ee0a46a67a015aad82237a3e4d3ff8d6e"
   license "AGPL-3.0-only"
 
   depends_on "czmq" => :build
