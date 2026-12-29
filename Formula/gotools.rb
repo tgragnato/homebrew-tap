@@ -1,8 +1,8 @@
 class Gotools < Formula
   desc "Tools for working with Go source code"
   homepage "https://pkg.go.dev/golang.org/x/tools"
-  url "https://github.com/golang/tools/archive/refs/tags/v0.52.0.tar.gz"
-  sha256 "52846a0ad92cde47a8ed152c5f1908f81daa93114c8fa5c10a8f19352af1a1d9"
+  url "https://github.com/golang/tools/archive/refs/tags/v0.54.0.tar.gz"
+  sha256 "80dc8338045e949a871411cd6a782a7c1aded8cd564ec8e3105df4bcb5f6c43a"
   license "BSD-3-Clause"
 
   livecheck do
