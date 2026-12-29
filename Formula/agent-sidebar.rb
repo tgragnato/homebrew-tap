@@ -1,8 +1,8 @@
 class AgentSidebar < Formula
   desc "Claude Code mod showing every subagent and teammate in a side pane"
   homepage "https://github.com/shaasa/agent-sidebar"
-  url "https://github.com/shaasa/agent-sidebar/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "d065b75ef0326535c537d29973a3d1bf0d5913482b8700147b04b29bcdce0da3"
+  url "https://github.com/shaasa/agent-sidebar/archive/refs/tags/v2.1.0.tar.gz"
+  sha256 "283acc8e47aafae869c42f46f27a166bed2076b2dff582319f5811ac28b2c4dc"
   # MIT with the Commons Clause condition, which has no SPDX identifier
   license :cannot_represent
 
